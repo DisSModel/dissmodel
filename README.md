@@ -31,7 +31,7 @@ Three ideas run through the design:
   provenance). Every run through an executor leaves an `ExperimentRecord` with
   SHA-256 checksums, the resolved TOML specification and the code version.
 
-Status: version 0.6.6, on PyPI. A paper describing it is under review at the
+Status: version 0.7.0, on PyPI. A paper describing it is under review at the
 [Journal of Open Source Software](https://joss.theoj.org/papers/46522bc30d2dbec6b509d2dc487170ec).
 
 ## Installation
@@ -172,13 +172,14 @@ The record has what is needed to repeat the run:
   "experiment_id": "83bc068f...",
   "model_name": "forest_fire",
   "model_commit": "local-cli",
-  "code_version": "0.6.6",
+  "code_version": "0.7.0",
   "resolved_spec": { "model": { "parameters": { "end_time": 60, "prob_spread": 0.4, "seed": 42 } } },
   "source": { "uri": "forest.tif", "checksum": "e6079001..." },
   "parameters": { "end_time": 60, "prob_spread": 0.5, "seed": 42 },
   "output_path": "result_83bc068f.tif",
   "artifacts": { "output": "ec900273...", "profiling": "d044b85d..." },
-  "metrics": { "time_run_sec": 0.014, "time_total_sec": 0.02 },
+  "metrics": { "time_run_sec": 0.014, "time_total_sec": 0.02, "peak_rss_mb": 272.9,
+               "environment": { "python": "3.12.3", "native": { "gdal": "3.12.2", "...": "..." }, "...": "..." } },
   "status": "completed"
 }
 ```

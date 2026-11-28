@@ -8,9 +8,13 @@ installed is recorded as ``None``.
 """
 from __future__ import annotations
 
+import importlib
 import importlib.metadata
+import logging
 import platform
 import sys
+
+logger = logging.getLogger("dissmodel.executor")
 
 RECORDED_DISTRIBUTIONS = (
     "dissmodel", "disscube", "disslucc", "numpy", "rasterio", "shapely",
@@ -42,21 +46,18 @@ def _distribution_of(executor_cls) -> str | None:
 def _native_libraries() -> dict[str, str | None]:
     """GDAL, GEOS and PROJ versions as reported by the Python bindings."""
     libs: dict[str, str | None] = {"gdal": None, "geos": None, "proj": None}
-    try:
-        import rasterio
-        libs["gdal"] = getattr(rasterio, "__gdal_version__", None)
-    except Exception:  # noqa: BLE001 — optional dependency
-        pass
-    try:
-        import shapely
-        libs["geos"] = getattr(shapely, "geos_version_string", None)
-    except Exception:  # noqa: BLE001
-        pass
-    try:
-        import pyproj
-        libs["proj"] = getattr(pyproj, "proj_version_str", None)
-    except Exception:  # noqa: BLE001
-        pass
+    # (key, module, attribute). The bindings are optional: one that is missing
+    # or fails to import (e.g. a broken native library) is recorded as None.
+    probes = (
+        ("gdal", "rasterio", "__gdal_version__"),
+        ("geos", "shapely", "geos_version_string"),
+        ("proj", "pyproj", "proj_version_str"),
+    )
+    for key, module, attr in probes:
+        try:
+            libs[key] = getattr(importlib.import_module(module), attr, None)
+        except Exception as exc:  # noqa: BLE001 — optional dependency
+            logger.debug("environment: could not read %s version from %s: %s", key, module, exc)
     return libs
 
 

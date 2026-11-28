@@ -27,9 +27,9 @@ result says so in ``values_error``.
 from __future__ import annotations
 
 import hashlib
-import os
 import tempfile
-from typing import TYPE_CHECKING, Callable
+from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 from dissmodel.io._utils import sha256_file
 
@@ -158,8 +158,8 @@ def _verdict(levels: dict, result: dict) -> str:
 
 
 def compare_outputs(
-    original: "ExperimentRecord",
-    reproduction: "ExperimentRecord",
+    original: ExperimentRecord,
+    reproduction: ExperimentRecord,
     atol: float | None = None,
     local_copy: Callable[[str, str], str] | None = None,
 ) -> dict:
@@ -174,6 +174,9 @@ def compare_outputs(
     a_path, b_path = original.output_path or "", reproduction.output_path or ""
     sha_a, sha_b = original.artifacts.get("output"), reproduction.artifacts.get("output")
 
+    # Declared up front: the three branches build dicts of different shapes,
+    # and mypy would otherwise infer the type from the first one only.
+    result: dict
     if sha_a and sha_a == sha_b:
         # Same recorded checksum: identical, no need to fetch anything.
         raster = _is_raster(a_path, b_path) or None   # None where it makes no sense

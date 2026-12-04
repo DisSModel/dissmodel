@@ -8,7 +8,7 @@
 [![PyPI version](https://badge.fury.io/py/dissmodel.svg)](https://pypi.org/project/dissmodel/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/dissmodel?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/dissmodel)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23246106.svg)](https://doi.org/10.5281/zenodo.23246106)
-[![JOSS Status](https://joss.theoj.org/papers/46522bc30d2dbec6b509d2dc487170ec/status.svg)](https://joss.theoj.org/papers/46522bc30d2dbec6b509d2dc487170ec)
+[![JOSS](https://joss.theoj.org/papers/10.21105/joss.10827/status.svg)](https://doi.org/10.21105/joss.10827)
 
 DisSModel is the core of an ecosystem built at the
 [LambdaGeo](https://github.com/LambdaGeo) group (UFMA, Brazil). It is an
@@ -31,8 +31,8 @@ Three ideas run through the design:
   provenance). Every run through an executor leaves an `ExperimentRecord` with
   SHA-256 checksums, the resolved TOML specification and the code version.
 
-Status: version 0.7.0, on PyPI. A paper describing it is under review at the
-[Journal of Open Source Software](https://joss.theoj.org/papers/46522bc30d2dbec6b509d2dc487170ec).
+Status: version 0.7.0, on PyPI. A paper describing it is published in the
+[Journal of Open Source Software](https://doi.org/10.21105/joss.10827).
 
 ## Installation
 
@@ -298,9 +298,16 @@ pytest
 
 ## Citation
 
-If you use DisSModel, please cite it with the metadata in
-[`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository").
-Each release has its own DOI on Zenodo; the badge above points to the latest.
+If you use DisSModel, please cite the paper:
+
+> Costa, S. S., Santos Junior, N. de J., Sousa, F. M., & Bezerra, D. da S. (2026).
+> DisSModel: A Python Framework for Spatially Explicit Dynamic Modeling.
+> *Journal of Open Source Software*, 11(128), 10827.
+> https://doi.org/10.21105/joss.10827
+
+The metadata is also in [`CITATION.cff`](CITATION.cff) (GitHub shows it under
+"Cite this repository"). Each release has its own DOI on Zenodo; the badge above
+points to the latest.
 
 ## License
 
